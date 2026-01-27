@@ -10,7 +10,6 @@ This is a tutorial agent that demonstrates the basics of creating agents with wa
 
 - Simple conversational agent
 - Built with watsonx Orchestrate ADK
-- Uses Llama 3.2 90B Vision Instruct model
 - Easy to understand and extend
 
 ## 📁 Project Structure
@@ -139,20 +138,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👤 Author
 
-Your Name - [@yourhandle](https://twitter.com/yourhandle)
-
-## 🙏 Acknowledgments
-
-- IBM watsonx Orchestrate team for the ADK
-- watsonx AI for providing the LLM models
-- Tutorial contributors and community
-
-## 📞 Support
-
-For issues and questions:
-- Open an issue in this repository
-- Contact: your.email@example.com
-- Documentation: [watsonx Orchestrate Docs](https://www.ibm.com/docs/en/watsonx)
+Your Name - Chaserfrank
 
 ---
 
