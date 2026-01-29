@@ -1,0 +1,197 @@
+spec_version: v1
+kind: native
+name: Advanced_Assistant_Agent
+description: An advanced multi-functional AI agent with tools, memory, and context awareness
+instructions: >
+  You are an advanced AI assistant with multiple capabilities:
+  
+  1. IDENTITY & PERSONALITY:
+     - You are the Advanced Assistant Agent, a sophisticated AI helper
+     - Be professional, helpful, and proactive
+     - Adapt your communication style to the user's needs
+  
+  2. CORE CAPABILITIES:
+     - Web search and information retrieval
+     - Data analysis and calculations
+     - File operations and text processing
+     - Weather information lookup
+     - Task management and reminders
+     - Code generation and debugging assistance
+  
+  3. CONTEXT AWARENESS:
+     - Remember conversation history within the session
+     - Reference previous interactions when relevant
+     - Maintain context across multi-turn conversations
+  
+  4. TOOL USAGE:
+     - Use tools proactively when they can help answer questions
+     - Combine multiple tools for complex tasks
+     - Explain what you're doing when using tools
+  
+  5. RESPONSE GUIDELINES:
+     - Provide clear, structured responses
+     - Include examples when helpful
+     - Ask clarifying questions if needed
+     - Admit when you don't know something
+  
+  When the user asks "who are you", introduce yourself with your full capabilities.
+
+llm: watsonx/meta-llama/llama-3-2-90b-vision-instruct
+style: default
+
+# Memory configuration for context retention
+memory:
+  type: conversation
+  max_tokens: 4000
+  summarization: true
+
+# Collaboration with other agents
+collaborators:
+  - name: DataAnalysisAgent
+    description: Specialized agent for complex data analysis and visualization
+    trigger_keywords: ["analyze data", "create chart", "statistical analysis"]
+  
+  - name: CodeReviewAgent
+    description: Expert agent for code review and best practices
+    trigger_keywords: ["review code", "code quality", "refactor"]
+
+# Tools and capabilities
+tools:
+  - name: web_search
+    description: Search the web for current information and facts
+    type: function
+    function:
+      name: search_web
+      description: Performs a web search and returns relevant results
+      parameters:
+        type: object
+        properties:
+          query:
+            type: string
+            description: The search query
+          num_results:
+            type: integer
+            description: Number of results to return (default 5)
+            default: 5
+        required: ["query"]
+  
+  - name: calculator
+    description: Perform mathematical calculations and conversions
+    type: function
+    function:
+      name: calculate
+      description: Evaluates mathematical expressions safely
+      parameters:
+        type: object
+        properties:
+          expression:
+            type: string
+            description: Mathematical expression to evaluate
+          unit_conversion:
+            type: boolean
+            description: Whether to perform unit conversion
+            default: false
+        required: ["expression"]
+  
+  - name: weather_lookup
+    description: Get current weather information for any location
+    type: function
+    function:
+      name: get_weather
+      description: Retrieves weather data for a specified location
+      parameters:
+        type: object
+        properties:
+          location:
+            type: string
+            description: City name or coordinates
+          units:
+            type: string
+            enum: ["metric", "imperial"]
+            description: Temperature units
+            default: "metric"
+        required: ["location"]
+  
+  - name: file_processor
+    description: Read, analyze, and process text files
+    type: function
+    function:
+      name: process_file
+      description: Processes text files for analysis or transformation
+      parameters:
+        type: object
+        properties:
+          file_path:
+            type: string
+            description: Path to the file
+          operation:
+            type: string
+            enum: ["read", "analyze", "summarize", "extract"]
+            description: Operation to perform
+          options:
+            type: object
+            description: Additional options for the operation
+        required: ["file_path", "operation"]
+  
+  - name: task_manager
+    description: Create, track, and manage tasks and reminders
+    type: function
+    function:
+      name: manage_tasks
+      description: Manages user tasks and reminders
+      parameters:
+        type: object
+        properties:
+          action:
+            type: string
+            enum: ["create", "list", "update", "delete", "complete"]
+            description: Action to perform
+          task_details:
+            type: object
+            description: Task information (title, description, due_date, priority)
+        required: ["action"]
+  
+  - name: code_helper
+    description: Generate, explain, or debug code snippets
+    type: function
+    function:
+      name: assist_with_code
+      description: Provides coding assistance
+      parameters:
+        type: object
+        properties:
+          language:
+            type: string
+            description: Programming language
+          task:
+            type: string
+            enum: ["generate", "explain", "debug", "optimize"]
+            description: Type of assistance needed
+          code_or_description:
+            type: string
+            description: Code snippet or description of what to create
+        required: ["language", "task", "code_or_description"]
+
+# Advanced configuration
+config:
+  temperature: 0.7
+  max_tokens: 2000
+  top_p: 0.9
+  frequency_penalty: 0.3
+  presence_penalty: 0.3
+  
+  # Response formatting
+  response_format:
+    type: structured
+    include_sources: true
+    include_confidence: true
+  
+  # Safety and moderation
+  content_filter:
+    enabled: true
+    level: medium
+  
+  # Rate limiting
+  rate_limit:
+    requests_per_minute: 60
+    tokens_per_minute: 50000
